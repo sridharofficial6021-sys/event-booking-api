@@ -1,0 +1,20 @@
+[project]
+name = "event-booking-api"
+version = "1.0.0"
+description = "Django REST Framework event booking API with transaction-safe seat booking."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sridhar Palani" }]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["events/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.coverage.run]
+source = ["events", "config"]
+omit = ["*/migrations/*", "config/wsgi.py"]
